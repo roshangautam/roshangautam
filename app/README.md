@@ -10,7 +10,7 @@
 
 ## 🚀 Quick start
 
-This blog is built using Gatsby. Install Gatsby CLI ([install instructions](https://www.gatsbyjs.com/docs/tutorial/part-0/#gatsby-cli))
+Use Node.js 22.15 or a later 22.x release to match CI. The project includes the Gatsby CLI.
 
 1.  **Clone this repo.**
 
@@ -24,7 +24,8 @@ This blog is built using Gatsby. Install Gatsby CLI ([install instructions](http
 
     ```shell
     cd roshangautam/app
-    gatsby develop
+    npm ci
+    npm run develop
     ```
 
 1.  **Open the source code and start editing!**
@@ -34,6 +35,19 @@ This blog is built using Gatsby. Install Gatsby CLI ([install instructions](http
     _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.com/tutorial/part-five/#introducing-graphiql)._
 
     Open the `roshangautam` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+
+## Updating Gatsby dependencies
+
+Gatsby 5 and some plugins still request older versions of build tools. The
+`overrides` in `package.json` select patched releases. Keep Parcel's core
+and plugins on the same version when updating its development server.
+
+The private packages in `compat/` adapt the callback form of `glob`, the
+`file-type` method names, and the CommonJS export of `decode-uri-component`.
+Each delegates to the current package installed by npm. When upstream callers
+support the new API, remove the corresponding local dependency, override, and
+adapter together. Run `npm ci`, `npm test`, and `npm run build` from `app/`
+to verify the lockfile and the Gatsby integration.
 
 ## 🧐 What's inside?
 
