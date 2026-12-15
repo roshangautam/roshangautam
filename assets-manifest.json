@@ -15,9 +15,9 @@
   "component---src-pages-index-js.js.map": "component---src-pages-index-js-26d1612b56ff141bcbe5.js.map",
   "component---src-templates-blog-post-js.js": "component---src-templates-blog-post-js-70092eb672795585aaf5.js",
   "component---src-templates-blog-post-js.js.map": "component---src-templates-blog-post-js-70092eb672795585aaf5.js.map",
-  "framework-df88bca8a800574569c3.js.LICENSE.txt": "framework-df88bca8a800574569c3.js.LICENSE.txt",
-  "framework.js": "framework-df88bca8a800574569c3.js",
-  "framework.js.map": "framework-df88bca8a800574569c3.js.map",
+  "framework-2e5da862d058a25790c3.js.LICENSE.txt": "framework-2e5da862d058a25790c3.js.LICENSE.txt",
+  "framework.js": "framework-2e5da862d058a25790c3.js",
+  "framework.js.map": "framework-2e5da862d058a25790c3.js.map",
   "static/jetbrains-mono-latin-400-italic.woff": "static/jetbrains-mono-latin-400-italic-780b49541ffa5ebbc6260564d30936fd.woff",
   "static/jetbrains-mono-latin-400-italic.woff2": "static/jetbrains-mono-latin-400-italic-76c1862325ea6f70eeff58d00c886776.woff2",
   "static/jetbrains-mono-latin-400-normal.woff": "static/jetbrains-mono-latin-400-normal-1fef352a4021940e309a0cc0794be0f8.woff",
@@ -34,8 +34,8 @@
   "static/jetbrains-mono-latin-ext-700-normal.woff": "static/jetbrains-mono-latin-ext-700-normal-0b5f5054ea1879aa28c9d4d8f729d301.woff",
   "static/jetbrains-mono-latin-ext-800-normal.woff": "static/jetbrains-mono-latin-ext-800-normal-21bead21125a92c5d7fa29172b4c0182.woff",
   "styles.css": "styles.a366a230d206eefb2fb7.css",
-  "styles.woff": "static/jetbrains-mono-latin-400-italic-780b49541ffa5ebbc6260564d30936fd.woff",
-  "styles.woff2": "static/jetbrains-mono-latin-400-italic-76c1862325ea6f70eeff58d00c886776.woff2",
-  "webpack-runtime.js": "webpack-runtime-7814905169af811a476a.js",
-  "webpack-runtime.js.map": "webpack-runtime-7814905169af811a476a.js.map"
+  "styles.woff": "static/jetbrains-mono-latin-500-normal-b6ddca2679c2b4a27c68e00271c35975.woff",
+  "styles.woff2": "static/jetbrains-mono-latin-500-normal-bb50084be2b43ba7b98c8b7405afe3d2.woff2",
+  "webpack-runtime.js": "webpack-runtime-658c8d9b42518c816c2b.js",
+  "webpack-runtime.js.map": "webpack-runtime-658c8d9b42518c816c2b.js.map"
 }
