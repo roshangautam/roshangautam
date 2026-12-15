@@ -2,7 +2,7 @@
 // https://github.com/microsoft/vscode-dev-containers/tree/v0.187.0/containers/javascript-node
 {
 	"name": "RoshanGautam.com",
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:0-18-bullseye",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
 	"runArgs": ["--platform=linux/amd64"],
 	// Set *default* container specific settings.json values on container create.
 	"settings": {},
