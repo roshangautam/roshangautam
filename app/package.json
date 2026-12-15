@@ -33,15 +33,15 @@
     "gatsby-transformer-sharp": "5.16.0",
     "glob": "file:compat/glob",
     "prismjs": "1.30.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-helmet": "^6.1.0"
   },
   "devDependencies": {
     "babel-eslint": ">=10.0.0",
     "gh-pages": "^6.3.0",
     "node-fetch": ">=2.6.7",
-    "postcss": "8.5.31",
+    "postcss": "8.5.35",
     "prettier": "3.9.10",
     "sanitize-html": "2.18.1",
     "trim": ">=0.0.3",
