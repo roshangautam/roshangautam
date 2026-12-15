@@ -11,7 +11,7 @@
     "node": ">=22.15.0 <26"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@microsoft/applicationinsights-web": "^3.4.5",
     "decode-uri-component": "file:compat/decode-uri-component",
     "file-type": "file:compat/file-type",
