@@ -42,7 +42,7 @@
     "gh-pages": "^6.3.0",
     "node-fetch": ">=2.6.7",
     "postcss": "8.5.35",
-    "prettier": "3.9.10",
+    "prettier": "3.10.2",
     "sanitize-html": "2.18.1",
     "trim": ">=0.0.3",
     "trim-newlines": ">=3.0.1",
