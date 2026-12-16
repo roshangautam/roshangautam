@@ -109,7 +109,9 @@ export function Outline({ reader }) {
           >
             <Icon name="contents" />
             <span>
-              {reader.started ? sections[current].title : "On this page"}
+              {reader.started && current >= 0
+                ? sections[current].title
+                : "On this page"}
             </span>
             <Icon name="chevron" />
           </button>
@@ -144,7 +146,7 @@ export function Outline({ reader }) {
             <button
               aria-label="Previous section"
               aria-keyshortcuts={enabled ? "k" : undefined}
-              disabled={!current && reader.atTop}
+              disabled={current <= 0 && reader.atTop}
               onClick={() => step(-1)}
             >
               <kbd>{enabled ? "K" : "↑"}</kbd>

@@ -55,7 +55,9 @@ export default function useReader(blocks, shortcuts) {
   }, [shortcuts, sections])
   const [focus, setFocus] = React.useState(false)
   const [open, setOpen] = React.useState(false)
-  const [current, setCurrent] = React.useState(0)
+  // On a post without headings the title itself is the first outline entry.
+  const coverIndex = sections[0].id === "story-title" ? 0 : -1
+  const [current, setCurrent] = React.useState(coverIndex)
   const [started, setStarted] = React.useState(false)
   const [atTop, setAtTop] = React.useState(true)
   const progress = React.useRef(null)
@@ -76,7 +78,7 @@ export default function useReader(blocks, shortcuts) {
       const distance = Math.max(1, box.height - window.innerHeight + offset)
       const fraction = Math.min(1, Math.max(0, (offset - box.top) / distance))
       progress.current.style.setProperty("--scroll", fraction.toFixed(5))
-      let index = 0
+      let index = coverIndex
       const bottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 3
@@ -113,7 +115,7 @@ export default function useReader(blocks, shortcuts) {
       window.removeEventListener("hashchange", schedule)
       cancelAnimationFrame(frame)
     }
-  }, [sections])
+  }, [sections, coverIndex])
 
   function toggleFocus() {
     // Anchor to actual prose, even when the outlines change the page height.
@@ -138,8 +140,9 @@ export default function useReader(blocks, shortcuts) {
 
   function step(delta) {
     setOpen(false)
-    if (current === 0 && delta < 0) jump("story-title")
-    else if (sections[current + delta]) jump(sections[current + delta].id)
+    if (current <= 0 && delta < 0) {
+      if (!atTop) jump("story-title")
+    } else if (sections[current + delta]) jump(sections[current + delta].id)
   }
 
   useShortcuts(event => {

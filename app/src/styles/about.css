@@ -124,7 +124,6 @@
 /* Letter and postmark */
 .pc-reverse {
   display: flex;
-  align-items: flex-end;
   justify-content: center;
   width: 100%;
   aspect-ratio: 2560/1078;
@@ -136,7 +135,6 @@
   width: min(85.5%, 1550px);
   display: grid;
   grid-template-columns: 61% 39%;
-  height: 100%;
   border-radius: 3px;
   background:
     linear-gradient(#fcf7ea, #fcf7ea) padding-box,
@@ -480,7 +478,6 @@
     padding: 30px 32px 63px;
     grid-template-columns: 64% 36%;
     min-height: calc(46vw + 124px);
-    height: auto;
   }
   .card-left p {
     font-size: 16px;
