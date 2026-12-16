@@ -1,0 +1,53 @@
+.not-found main {
+  display: grid;
+  align-items: center;
+}
+.missing {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  padding-block: clamp(32px, 7vw, 135px);
+  gap: 1.6em;
+}
+.missing p {
+  font: 500 clamp(14px, 1.35vw, 20px)/1.4 var(--plex);
+  color: var(--quiet);
+}
+.missing h1 {
+  font: 830 min(8.7vw, 136px)/0.94 var(--arch);
+  letter-spacing: -0.061em;
+  margin: 0.2em 0 0.5em -0.03em;
+}
+.missing h1 span {
+  color: var(--orange);
+}
+.missing nav,
+.missing nav a {
+  display: flex;
+  align-items: center;
+}
+.missing nav {
+  gap: 28px;
+}
+.missing nav a {
+  min-height: 44px;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.missing nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 735px) {
+  .missing {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .missing img {
+    grid-row: 1;
+  }
+  .missing h1 {
+    font-size: min(16vw, 98px);
+  }
+}

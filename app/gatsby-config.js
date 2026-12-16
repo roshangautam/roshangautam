@@ -1,12 +1,11 @@
+const { feedHtml } = require("./src/lib/reading-blocks")
+
 module.exports = {
   siteMetadata: {
-    title: `Reveries of a software engineer`,
-    titleTemplate: "%s | Roshan Gautam",
+    title: "Roshan Gautam",
     description:
-      "A personal blog by Roshan Gautam. Highly opinionated !!!",
-    url: "https://roshangautam.com", // No trailing slash allowed!
-    image: "/images/profile-pic.jpeg", // Path to your image you placed in the 'static' folder
-    twitterUsername: "@roshangautam",
+      "I lead engineering teams at LinkedIn. I also build things for fun. Explore my software projects and writing on engineering, developer tools, and AI.",
+    image: "/hotkeys/social.jpg",
     author: {
       name: `Roshan Gautam`,
       summary: ``,
@@ -41,7 +40,7 @@ module.exports = {
           {
             resolve: `gatsby-remark-images`,
             options: {
-              maxWidth: 630,
+              maxWidth: 704,
             },
           },
           {
@@ -50,7 +49,13 @@ module.exports = {
               wrapperStyle: `margin-bottom: 1.0725rem`,
             },
           },
-          `gatsby-remark-prismjs`,
+          {
+            resolve: "gatsby-remark-prismjs",
+            options: {
+              aliases: { sbtshell: "bash", sh: "bash", yml: "yaml" },
+              noInlineHighlight: true,
+            },
+          },
           `gatsby-remark-copy-linked-files`,
           `gatsby-remark-smartypants`,
         ],
@@ -75,22 +80,26 @@ module.exports = {
         `,
         feeds: [
           {
-            title: "roshangautam",
+            title: "Roshan Gautam • Writing",
             serialize: ({ query: { site, allMarkdownRemark } }) => {
               return allMarkdownRemark.nodes.map(node => {
-                return Object.assign({}, node.frontmatter, {
+                const url = new URL(node.fields.slug, site.siteMetadata.siteUrl)
+                  .href
+                return {
+                  ...node.frontmatter,
                   description: node.excerpt,
-                  date: node.frontmatter.date,
-                  url: site.siteMetadata.siteUrl + node.fields.slug,
-                  guid: site.siteMetadata.siteUrl + node.fields.slug,
-                  custom_elements: [{ "content:encoded": node.html }],
-                })
+                  url,
+                  guid: url,
+                  custom_elements: [
+                    { "content:encoded": feedHtml(node.html, url) },
+                  ],
+                }
               })
             },
             query: `
               {
                 allMarkdownRemark(
-                  sort: { order: DESC, fields: [frontmatter___date] },
+                  sort: { frontmatter: { date: DESC } }
                 ) {
                   nodes {
                     excerpt
@@ -114,19 +123,18 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `Reveries of a software engineer`,
-        short_name: `reveries`,
+        name: `Roshan Gautam`,
+        short_name: `RG/04`,
         start_url: `/`,
-        background_color: `#131819`,
-        theme_color: `#131819`,
+        background_color: `#f6f6f3`,
+        theme_color: `#f6f6f3`,
         display: `minimal-ui`,
-        icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
+        icon: `src/images/gatsby-icon.png`,
+        // File extensions stay visible to the offline image cache.
+        cache_busting_mode: "name",
       },
     },
-    `gatsby-plugin-react-helmet`,
     `gatsby-plugin-gatsby-cloud`,
-    // this (optional) plugin enables Progressive Web App + Offline functionality
-    // To learn more, visit: https://gatsby.dev/offline
     `gatsby-plugin-offline`,
   ],
 }

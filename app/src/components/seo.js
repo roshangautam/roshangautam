@@ -1,96 +1,59 @@
-/**
- * SEO component that queries for data with
- *  Gatsby's useStaticQuery React hook
- *
- * See: https://www.gatsbyjs.com/docs/use-static-query/
- */
-
 import * as React from "react"
-import PropTypes from "prop-types"
-import { Helmet } from "react-helmet"
-import { useStaticQuery, graphql } from "gatsby"
+import { graphql, useStaticQuery } from "gatsby"
 
-const Seo = ({ description, lang, meta, title, image }) => {
-  const { site } = useStaticQuery(
-    graphql`
-      query {
-        site {
-          siteMetadata {
-            title
-            description
-            social {
-              twitter
-            }
+// Gatsby Head renders these tags on the server and replaces them on navigation.
+export default function Seo({
+  title,
+  path,
+  description,
+  date,
+  noIndex = false,
+}) {
+  const { site } = useStaticQuery(graphql`
+    query SiteIdentity {
+      site {
+        siteMetadata {
+          title
+          siteUrl
+          description
+          image
+          social {
+            twitter
           }
         }
       }
-    `
-  )
-
-  const metaDescription = description || site.siteMetadata.description
-  const defaultTitle = site.siteMetadata?.title
-
+    }
+  `)
+  const metadata = site.siteMetadata
+  const name = title ? title + " | " + metadata.title : metadata.title
+  const summary = description || metadata.description
+  const url = new URL(path, metadata.siteUrl).href
+  const image = new URL(metadata.image, metadata.siteUrl).href
   return (
-    <Helmet
-      htmlAttributes={{
-        lang,
-      }}
-      title={title}
-      titleTemplate={defaultTitle ? `%s | ${defaultTitle}` : null}
-      meta={[
-        {
-          name: `description`,
-          content: metaDescription,
-        },
-        {
-          property: `og:title`,
-          content: title,
-        },
-        {
-          property: `og:description`,
-          content: metaDescription,
-        },
-        {
-          property: `og:type`,
-          content: `website`,
-        },
-        {
-          property: `og:image`,
-          content: image,
-        },
-        {
-          name: `twitter:card`,
-          content: `summary`,
-        },
-        {
-          name: `twitter:creator`,
-          content: site.siteMetadata?.social?.twitter || ``,
-        },
-        {
-          name: `twitter:title`,
-          content: title,
-        },
-        {
-          name: `twitter:description`,
-          content: metaDescription,
-        },
-      ].concat(meta)}
-    />
+    <>
+      <html lang="en" />
+      <title>{name}</title>
+      <meta name="description" content={summary} />
+      {noIndex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={url} />
+      )}
+      <meta property="og:title" content={name} />
+      <meta property="og:description" content={summary} />
+      <meta property="og:type" content={date ? "article" : "website"} />
+      {date && <meta property="article:published_time" content={date} />}
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={image} />
+      <meta
+        property="og:image:alt"
+        content="Roshan Gautam’s four-key keyboard for Lead, Build, Write and Play"
+      />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:creator" content={"@" + metadata.social.twitter} />
+      <meta name="twitter:title" content={name} />
+      <meta name="twitter:description" content={summary} />
+      <meta name="twitter:image" content={image} />
+    </>
   )
 }
-
-Seo.defaultProps = {
-  lang: `en`,
-  meta: [],
-  description: ``,
-}
-
-Seo.propTypes = {
-  description: PropTypes.string,
-  lang: PropTypes.string,
-  meta: PropTypes.arrayOf(PropTypes.object),
-  title: PropTypes.string.isRequired,
-  image: PropTypes.string,
-}
-
-export default Seo

@@ -1,5 +1,6 @@
 const path = require(`path`)
 const { createFilePath } = require(`gatsby-source-filesystem`)
+const { readingBlocks } = require("./src/lib/reading-blocks")
 
 exports.createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions
@@ -8,28 +9,23 @@ exports.createPages = async ({ graphql, actions, reporter }) => {
   const blogPost = path.resolve(`./src/templates/blog-post.js`)
 
   // Get all markdown blog posts sorted by date
-  const result = await graphql(
-    `
-      {
-        allMarkdownRemark(
-          sort: { fields: [frontmatter___date], order: ASC }
-          limit: 1000
-        ) {
-          nodes {
-            id
-            fields {
-              slug
-            }
+  const result = await graphql(`
+    {
+      allMarkdownRemark(sort: { frontmatter: { date: ASC } }) {
+        nodes {
+          id
+          fields {
+            slug
           }
         }
       }
-    `
-  )
+    }
+  `)
 
   if (result.errors) {
     reporter.panicOnBuild(
       `There was an error loading your blog posts`,
-      result.errors
+      result.errors,
     )
     return
   }
@@ -104,6 +100,10 @@ exports.createSchemaCustomization = ({ actions }) => {
 
     type Frontmatter {
       title: String
+      displayTitle: String
+      keycaps: String
+      shortcuts: [Int!]
+      archived: Boolean
       description: String
       date: Date @dateformat
     }
@@ -112,4 +112,24 @@ exports.createSchemaCustomization = ({ actions }) => {
       slug: String
     }
   `)
+}
+
+// Let Remark and its image and syntax plugins handle Markdown once. Adapt the
+// result at build time so RSS keeps standard HTML and browsers need no parser.
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    MarkdownRemark: {
+      readingBlocks: {
+        type: "JSON",
+        async resolve(source, args, context, info) {
+          const html = info.schema.getType("MarkdownRemark").getFields().html
+          const markup = await html.resolve(source, {}, context, {
+            ...info,
+            fieldName: "html",
+          })
+          return readingBlocks(markup)
+        },
+      },
+    },
+  })
 }

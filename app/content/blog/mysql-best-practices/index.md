@@ -1,5 +1,8 @@
 ---
 title: "Best practices for general MySql administration"
+displayTitle: "MySQL administration in practice"
+keycaps: sql
+shortcuts: [3, 5, 6]
 description: ""
 coverImage: "/assets/images/posts/covers/mysql-logo.jpg"
 date: "2024-12-25"

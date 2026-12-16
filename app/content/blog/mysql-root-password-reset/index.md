@@ -1,5 +1,8 @@
 ---
 title: "How to reset mysql root password ?"
+displayTitle: "Resetting the MySQL root password"
+keycaps: sql
+archived: true
 description: "Did you forget your mysql root password ? Do you have ssh access to your server ? If the answer to these questions is a YES then follow the instructions below to reset the root password for your mysql instance."
 coverImage: "/assets/images/posts/covers/mysql-logo.jpg"
 date: "2014-05-28"
@@ -9,10 +12,6 @@ author:
 ogImage:
   url: "/assets/images/posts/covers/mysql-logo.jpg"
 ---
-
-<p style="text-align: center;">
-  <image src="./mysql-logo.jpg"/>
-</p>
 
 Did you forget your mysql root password ? Do you have ssh access to your server ? If the answer to these questions is a YES then follow the instructions below to reset the root password for your mysql instance.
 

@@ -1,122 +1,207 @@
 import * as React from "react"
 import { Link, graphql } from "gatsby"
 
-import Layout from "../components/layout"
+import Layout, { ExternalLink, linkedin } from "../components/layout"
 import Seo from "../components/seo"
+import Icon from "../components/icon"
+import KeyArt from "../components/key-art"
+import Work, { QuickLinks } from "../components/home/work"
+import Player from "../components/home/player"
+import useInstrument, { notes } from "../components/home/use-instrument"
+import { projects } from "../lib/projects"
+import { useShortcuts, useShortcutSetting } from "../lib/keyboard"
+import "../styles/home.css"
 
-const TOPICS = ["mysql", "laravel", "bash", "gatsby", "ai-dev"]
+const modes = ["Home", "Lead", "Build", "Write", "Play"]
 
-const BlogIndex = ({ data, location }) => {
-  const siteTitle = data.site.siteMetadata?.title || `Title`
-  const siteDescription = data.site.siteMetadata?.description || ``
-  const posts = data.allMarkdownRemark.nodes
-  const status = (
-    <>
-      <b>~/posts</b> · {posts.length} files · utf-8
-    </>
-  )
-
-  if (posts.length === 0) {
-    return (
-      <Layout location={location} title={siteTitle} status={status}>
-        <Seo title="Roshan Gautam" />
-        <section className="wrap hero">
-          <p className="line">
-            <span className="pr">❯</span> ls -lt ~/posts
-          </p>
-          <p className="hero__about" id="about">
-            No posts found. Add markdown to <b>content/blog</b>.
-          </p>
-        </section>
-      </Layout>
-    )
-  }
-
+function Intro({ select, enabled }) {
   return (
-    <Layout location={location} title={siteTitle} status={status}>
-      <Seo title="Roshan Gautam" />
-
-      <section className="wrap hero">
-        <p className="line">
-          <span className="pr">❯</span> whoami
-        </p>
-        <h1 className="hero__name">
-          Roshan Gautam<span className="blink">_</span>
-        </h1>
-        <p className="line">
-          <span className="pr">❯</span> cat about.txt
-        </p>
-        <p className="hero__about" id="about">
-          {siteDescription}
-        </p>
-        <div className="hero__chips">
-          {TOPICS.map(t => (
-            <span className="chip" key={t}>
-              {t}
-            </span>
+    <>
+      <p>
+        I lead engineering teams at LinkedIn.
+        <br className="wide" /> I also build things for fun. Like this keyboard.
+      </p>
+      <div className="hk-hint">
+        <span>
+          Tap a key {enabled && <span className="hk-or">or press</span>}
+        </span>
+        <div className="key-hints">
+          {modes.slice(1).map((name, index) => (
+            <button
+              key={name}
+              onClick={() => select(index + 1)}
+              aria-label={index + 1 + " " + name}
+            >
+              {index + 1}
+            </button>
           ))}
         </div>
-      </section>
+      </div>
+    </>
+  )
+}
 
-      <section className="wrap listing">
-        <p className="listing__cmd">
-          <span className="pr">❯</span> ls -lt ~/posts{" "}
-          <span className="dim"># {posts.length} entries, newest first</span>
-        </p>
-        <div className="listing__head" aria-hidden="true">
-          <span>date</span>
-          <span>title</span>
-          <span>type</span>
-        </div>
-        {posts.map(post => {
-          const title = post.frontmatter.title || post.fields.slug
+function Lead() {
+  return (
+    <>
+      <p>
+        I’m a senior software engineering manager at LinkedIn. My teams build
+        the systems that route customer requests to the people who can help.
+      </p>
+      <p>
+        At Arkansas State University, I mentored graduate students while
+        building mobile apps for the campus.
+      </p>
+      <div className="hk-twins">
+        <Link to="/about/">
+          My background <Icon name="arrow" />
+        </Link>
+        <ExternalLink href={linkedin}>LinkedIn</ExternalLink>
+      </div>
+    </>
+  )
+}
 
-          return (
-            <Link
-              to={post.fields.slug}
-              className="row reveal"
-              key={post.fields.slug}
-              itemScope
-              itemType="http://schema.org/Article"
+function Keyboard({ posts, enabled }) {
+  const [mode, setMode] = React.useState(0)
+  const playing = mode === 4
+  const hero = React.useRef(null)
+  const title = React.useRef(null)
+  const instrument = useInstrument()
+
+  function select(key) {
+    if (key && playing) {
+      instrument.record(key)
+      return
+    }
+
+    if (key) instrument.hit(key)
+    else instrument.stop()
+    setMode(key)
+    if (hero.current.getBoundingClientRect().top < 0) window.scrollTo(0, 0)
+    requestAnimationFrame(() => title.current?.focus({ preventScroll: true }))
+  }
+
+  useShortcuts(event => {
+    if (event.key === "Escape" && mode) select(0)
+    else if (/^[1-4]$/.test(event.key)) {
+      event.preventDefault()
+      if (hero.current.getBoundingClientRect().bottom < 150)
+        window.scrollTo(0, 0)
+      select(Number(event.key))
+    }
+  }, enabled)
+
+  const panel = ["intro", "story", "build", "write", "play"][mode]
+  return (
+    <div className="hk-wrap hk-hero" data-mode={mode} ref={hero}>
+      <div className="hk-display">
+        <section className={"hk-panel hk-" + panel} key={mode}>
+          {mode !== 0 && (
+            <button
+              className="hk-back"
+              onClick={() => select(0)}
+              aria-keyshortcuts="Escape"
             >
-              <span className="row__date">{post.frontmatter.date}</span>
-              <span className="row__main">
-                <span className="row__title" itemProp="headline">
-                  {title}
-                </span>
-                <span className="row__desc" itemProp="description">
-                  {post.excerpt}
-                </span>
-              </span>
-              <span className="row__ext">.md</span>
-            </Link>
-          )
-        })}
-      </section>
+              <Icon name="back" /> Home <kbd>esc</kbd>
+            </button>
+          )}
+          <h1 tabIndex="-1" ref={title}>
+            {mode ? (
+              modes[mode]
+            ) : (
+              <>
+                Roshan
+                <br />
+                Gautam
+              </>
+            )}
+            <span>.</span>
+          </h1>
+          {mode === 0 && <Intro select={select} enabled={enabled} />}
+          {mode === 1 && <Lead />}
+          {mode === 2 && (
+            <>
+              <p>
+                A few things I’ve made, from a code generator to a rendering
+                engine.
+              </p>
+              <QuickLinks items={projects} section="projects" />
+            </>
+          )}
+          {mode === 3 && (
+            <>
+              <p>Notes from building, breaking, and fixing software.</p>
+              <QuickLinks items={posts} section="writing" />
+            </>
+          )}
+          {playing && <Player instrument={instrument} />}
+        </section>
+      </div>
+      <div className={playing ? "hk-object is-playing" : "hk-object"}>
+        <KeyArt
+          model="pad"
+          active={instrument.pressed}
+          label={
+            playing
+              ? "Play a note with each key. Escape returns home."
+              : "Four interactive keys"
+          }
+        >
+          {(style, key) => {
+            const label =
+              modes[key] + (playing ? ", play note " + notes[key - 1] : "")
+            return (
+              <button
+                key={key}
+                style={style}
+                data-key={key}
+                className={
+                  "physical" + (instrument.pressed === key ? " hit" : "")
+                }
+                aria-label={label}
+                aria-keyshortcuts={enabled ? String(key) : undefined}
+                title={enabled ? label + " (" + key + ")" : label}
+                onPointerDown={event => {
+                  if (event.button === 0) instrument.hit(key)
+                }}
+                onClick={() => select(key)}
+              >
+                <span />
+              </button>
+            )
+          }}
+        </KeyArt>
+      </div>
+    </div>
+  )
+}
+
+export default function Home({ data, location }) {
+  const posts = data.allMarkdownRemark.nodes
+  const shortcuts = useShortcutSetting()
+  return (
+    <Layout page="home" key={location.key} shortcuts={shortcuts}>
+      <Keyboard posts={posts} enabled={shortcuts.enabled} />
+      <Work posts={posts} />
     </Layout>
   )
 }
 
-export default BlogIndex
+export const Head = () => <Seo path="/" />
 
 export const pageQuery = graphql`
-  query {
-    site {
-      siteMetadata {
-        title
-        description
-      }
-    }
-    allMarkdownRemark(sort: { fields: [frontmatter___date], order: DESC }) {
+  query HomePosts {
+    allMarkdownRemark(sort: { frontmatter: { date: DESC } }) {
       nodes {
-        excerpt
         fields {
           slug
         }
         frontmatter {
-          date(formatString: "YYYY-MM-DD")
+          date(formatString: "MMM D, YYYY")
+          iso: date(formatString: "YYYY-MM-DD")
           title
-          description
+          displayTitle
         }
       }
     }

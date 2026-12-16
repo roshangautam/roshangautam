@@ -1,166 +1,147 @@
 import * as React from "react"
 
-import Layout from "../components/layout"
+import "@fontsource/instrument-serif/latin-400.css"
+import "@fontsource/instrument-serif/latin-400-italic.css"
+
+import Layout, { ExternalLink } from "../components/layout"
 import Seo from "../components/seo"
-
-// About data is fully static; import it at build time so the page renders on GitHub Pages too.
-// Azure SWA served it via /api/about, which GitHub Pages can't run.
+import Postcards from "../components/postcards"
+import Icon from "../components/icon"
+import { projects } from "../lib/projects"
 import about from "../../../api/about/data.json"
+import "../styles/about.css"
 
-const SITE_TITLE = `Reveries of a software engineer`
-const SECTION_COUNT = 7
-
-const contactHref = (key, value) => {
-  if (key === "email") {
-    return `mailto:${value}`
-  }
-
-  return `https://${value.replace(/^https?:\/\//, "")}`
+function Experience() {
+  return (
+    <section className="history">
+      <h2>Experience</h2>
+      <ol>
+        {about.experience.map(({ period, org, role, note }) => (
+          <li key={period + org}>
+            <span className="period">{period}</span>
+            <div>
+              <h3>{org}</h3>
+              <strong>{role}</strong>
+              {note && <p>{note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
 }
 
-const AboutPage = ({ location }) => {
-  const status = (
-    <>
-      <b>~/about</b> · {SECTION_COUNT} sections · utf-8
-    </>
-  )
-
-  const experience = about.experience || []
-  const projects = about.projects || []
-  const skills = about.skills || {}
-  const contact = about.contact || {}
-  const education = about.education || []
-  const certifications = about.certifications || []
-  const skillRows = ["languages", "systems", "platforms", "leadership"]
-  const contactRows = ["email", "github", "linkedin", "twitter"]
-
+function Profile() {
   return (
-    <Layout location={location} title={SITE_TITLE} status={status}>
-      <Seo title="About" />
-
-      <section className="wrap hero reveal">
-        <p className="line">
-          <span className="pr">❯</span> whoami
-        </p>
-        <h1 className="hero__name">
-          Roshan Gautam<span className="blink">_</span>
-        </h1>
-        <p className="line">
-          <span className="pr">❯</span> cat about.txt
-        </p>
-        <p className="hero__about">{about.bio}</p>
-      </section>
-
-      <section className="wrap reveal">
-        <p className="line">
-          <span className="pr">❯</span> cat experience.log
-        </p>
-        <div className="log">
-          {experience.map(item => (
-            <div key={`${item.period}-${item.org}-${item.role}`}>
-              <span>{item.period}</span>
-              <span>
-                <b>
-                  {item.org} · {item.role}
-                </b>
-                {item.note ? <span>{item.note}</span> : null}
-              </span>
+    <div className="credentials">
+      <section>
+        <h2>Skills</h2>
+        <dl>
+          {Object.entries(about.skills).map(([topic, stack]) => (
+            <div key={topic}>
+              <dt>{topic}</dt>
+              <dd>{stack}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
+      <section>
+        <h2>Education</h2>
+        <ul>
+          {about.education.map(({ degree, org, year }) => (
+            <li key={degree}>
+              <h3>{degree}</h3>
+              <p>
+                {org} · {year}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>Certifications</h2>
+        <ul className="certifications">
+          {about.certifications.map(name => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
 
-      <section className="wrap listing reveal">
-        <p className="line">
-          <span className="pr">❯</span> ls -lt ~/projects
-        </p>
-        <div className="listing__head" aria-hidden="true">
-          <span>stars</span>
-          <span>name</span>
-          <span>lang</span>
-        </div>
-        {projects.map(project => (
-          <a
-            href={project.url}
-            className="row reveal"
-            key={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
+function Contact() {
+  const { email, ...profiles } = about.contact
+  const labels = { github: "GitHub", linkedin: "LinkedIn", twitter: "X" }
+  return (
+    <section className="contact">
+      <h2>Get in touch</h2>
+      <a className="mail-link" href={"mailto:" + email}>
+        <Icon name="mail" /> {email}
+      </a>
+      <div className="social">
+        {Object.entries(profiles).map(([key, value]) => (
+          <ExternalLink
+            key={key}
+            href={/^https?:/.test(value) ? value : "https://" + value}
           >
-            <span className="row__date">
-              {project.stars > 0 ? `★${project.stars}` : ``}
-            </span>
-            <span className="row__main">
-              <span className="row__title">{project.name}</span>
-              <span className="row__desc">{project.desc}</span>
-            </span>
-            <span className="row__ext">{project.lang}</span>
-          </a>
+            {labels[key] || key}
+          </ExternalLink>
         ))}
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      <section className="wrap reveal">
-        <p className="line">
-          <span className="pr">❯</span> cat skills.txt
-        </p>
-        <div className="kv">
-          {skillRows.map(key => (
-            <div key={key}>
-              <span>{key}</span>
-              <span>{skills[key]}</span>
-            </div>
-          ))}
+function Portfolio() {
+  return (
+    <section className="portfolio">
+      <h2>
+        Things I’ve <em>built</em>
+      </h2>
+      <ul>
+        {projects.map(item => (
+          <li key={item.url}>
+            <ExternalLink href={item.url}>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+              <span className="project-language">{item.lang}</span>
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export default function AboutPage() {
+  return (
+    <Layout page="postcards">
+      <Postcards />
+      <div className="pc-wrap profile">
+        <div className="profile-pair">
+          <section className="bio">
+            <h2>About me</h2>
+            <p>{about.bio}</p>
+          </section>
+          <Contact />
         </div>
-      </section>
-
-      <section className="wrap reveal">
-        <p className="line">
-          <span className="pr">❯</span> cat contact.txt
-        </p>
-        <div className="kv">
-          {contactRows.map(key => (
-            <div key={key}>
-              <span>{key}</span>
-              <span>
-                {contact[key] ? (
-                  <a
-                    href={contactHref(key, contact[key])}
-                    target={key === "email" ? undefined : "_blank"}
-                    rel={key === "email" ? undefined : "noopener noreferrer"}
-                  >
-                    {contact[key]}
-                  </a>
-                ) : null}
-              </span>
-            </div>
-          ))}
+        <div className="profile-pair">
+          <Experience />
+          <Profile />
         </div>
-      </section>
-
-      <section className="wrap reveal">
-        <p className="line">
-          <span className="pr">❯</span> cat education.txt
-        </p>
-        <div className="kv">
-          {education.map(item => (
-            <div key={`${item.year}-${item.degree}`}>
-              <span>{item.year}</span>
-              <span>
-                {item.degree} · {item.org}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap reveal">
-        <p className="line">
-          <span className="pr">❯</span> cat certs.txt
-        </p>
-        <p className="line">{certifications.join(" · ")}</p>
-      </section>
+        <Portfolio />
+      </div>
     </Layout>
   )
 }
 
-export default AboutPage
+export const Head = () => (
+  <Seo
+    title="About"
+    path="/about/"
+    description="I lead engineering teams at LinkedIn. Follow my journey from Kathmandu to Arkansas and the Bay Area, and explore my work, projects and experience."
+  />
+)

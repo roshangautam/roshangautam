@@ -1,5 +1,9 @@
 ---
 title: "How to create a personal blog using Gatsby, Github Pages & Github Actions"
+displayTitle: "Publishing with Gatsby and GitHub Actions"
+keycaps: git
+shortcuts: [3, 5, 7]
+archived: true
 description: "In this article we will explore a set of tools and services which will let you build a personal blog and help setup an automated publishing pipeline."
 coverImage: "/assets/images/posts/covers/personal-websites-101.svg"
 date: "2021-07-10"
@@ -10,10 +14,6 @@ ogImage:
   url: "/assets/images/posts/covers/personal-websites-101.svg"
 ---
 
-<p style="text-align: center;">
-  <image src="./personal-websites-101.svg"/>
-</p>
-
 In this article we will explore a set of tools and services which will let you build a personal blog and help setup an automated publishing pipeline. The idea is to write your content in markdown and publish it to github pages.
 
 To build a personal blog we need to solve for the following
@@ -21,7 +21,7 @@ To build a personal blog we need to solve for the following
 - A server to host your blog,
 - An easy way to write & publish your content.
 
-## Getting Started
+## Getting started
 
 ### [Github Pages](https://pages.github.com/)
 
@@ -39,7 +39,7 @@ To publish the content written in markdown & Gatsby's blog template, we will use
 
 Let's walk through the steps required to get you up and running.
 
-#### Install required tools
+## Tools to install
 
 Install the following tools. Skip this step if you already have'em
 
@@ -51,7 +51,7 @@ Install the following tools. Skip this step if you already have'em
 > macOS users can use [homebrew](https://brew.sh/) to install these tools. Likewise, you can use
 > [chocolatey](https://chocolatey.org/) in Windows and `yum/apt` in Redhat or Debian based Linux distros.
 
-#### Project Setup
+## Project setup
 
 Let's create a new Gatsby site using the [blog starter template](https://www.gatsbyjs.com/starters/gatsbyjs/gatsby-starter-blog/). You can use any other starter templates listed at [Gatsby's website](https://www.gatsbyjs.com/starters). Fire up a terminal of your choice and execute the following command. This is where the blog will be created in your machine, so pick a desired location.
 
@@ -79,18 +79,18 @@ Push your changes to github
 git push --set-upstream origin master
 ```
 
-#### Configure auto publishing
+## Automating releases
 
 The idea is to setup a workflow such that every new commit to the master branch would automatically publish it to github pages. To achieve this we will complete the following one time setup steps
 
-##### Create an access token
+### Create an access token
 
 First, let's create an access token. We will use this token in the workflow as a secret variable called `ACCESS_TOKEN` in a few minutes
 
 - Use the instructions listed [here](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token) to create an access token with `repo` permissions
 - Use the instructions listed [here](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets) to create a secret called `ACCESS_TOKEN` to use in the workflow
 
-##### Create a github action
+### Create a GitHub Action
 
 You can create a github action in two different ways.
 
@@ -106,7 +106,7 @@ mkdir .github && mkdir .github\workflows
 touch .github\workflows\gh-pages.yml
 ```
 
-##### Configure the workflow
+## The workflow file
 
 Open `gh-pages.yml` in an editor and paste the following content
 
@@ -146,7 +146,7 @@ As soon as the workflow completes successfully, your site should be live at http
 
 Awesome Job !!!
 
-#### Publishing Workflow
+## Publishing a post
 
 Now whenever you want to add a new article to your blog or update your sites content, you would add/update markdown files to your new created github repository. You can do so in different ways.
 
@@ -175,13 +175,13 @@ git push
 
 This should start the worflow we configured above and publish any new changes to github pages.
 
-#### Custom domains
+## Custom domains
 
 This all sounds good but what about custom domains? If you own a custom domain and want to point it to github pages
 
 - Visit your github repository settings and add your custom domain to github pages settings as shown below
 
-![Github Pages Settings](./github-pages-settings.png)
+![GitHub Pages settings for a custom domain](./github-pages-settings.png)
 
 - Visit your domain registrars website and add one of these as an `A` record to your domain's DNS settins
 

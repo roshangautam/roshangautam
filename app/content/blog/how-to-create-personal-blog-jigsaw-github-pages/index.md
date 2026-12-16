@@ -1,5 +1,9 @@
 ---
 title: "How to create a personal blog using Jigsaw and Github Pages"
+displayTitle: "Blogging with Jigsaw and GitHub Pages"
+keycaps: jigsaw
+shortcuts: [3, 4, 5]
+archived: true
 description: "In this article we will explore a set of tools and services which will let you build a personal static site super fast and with almost zero cost. All you will need is 30 mins tops to get up and running excluding the time required to create your content."
 coverImage: "/assets/images/posts/covers/personal-websites-101.svg"
 date: "2019-01-13"
@@ -10,10 +14,6 @@ ogImage:
   url: "/assets/images/posts/covers/personal-websites-101.svg"
 ---
 
-<p style="text-align: center;">
-  <image src="./personal-websites-101.svg"/>
-</p>
-
 In this article we will explore a set of tools and services which will let you build a personal static site super fast and with almost zero cost. All you will need is 30 mins tops to get up and running excluding the time required to create your content.
 
 To build a personal static website you need
@@ -21,7 +21,7 @@ To build a personal static website you need
 - A server to host your static site,
 - A platform to create your static content.
 
-## Getting Started
+## Getting started
 
 ### [Github](https://github.com)
 
@@ -41,7 +41,7 @@ content using `markdown` and its supports `svg` out of the box.
 
 Let's walk through the steps required to get you up and running.
 
-#### Install required tools
+## Tools to install
 
 Install the following tools. Skip this step if you already have'em
 
@@ -52,7 +52,7 @@ Install the following tools. Skip this step if you already have'em
 > macOS users can use [homebrew](https://brew.sh/) to easily install these tools. Likewise, you can use
 > [chocolatey](https://chocolatey.org/) in Windows and yum/apt in red hat or debian based linux distros.
 
-#### Project Setup
+## Project setup
 
 Let's create a new github repository. You can either visit [Github](https://github.com) or use
 [hub](https://hub.github.com/) from your command line to create your new repository. Matter of fact this very site is
@@ -79,7 +79,7 @@ git remote add origin git@github.com:username/repository.git
 
 > Replace username with your github username and repository with the name of newly created github repository.
 
-#### Create your static site
+## Creating your site
 
 Let's create your static site. Make sure you are in your project directory created above ^
 
@@ -122,7 +122,7 @@ Push your changes to github
 git push --set-upstream origin master
 ```
 
-#### Build & Deploy
+## Build and deploy
 
 Once you are comfortable with the content of your site. Execute the following commands to build your site and deploy it
 to `github-pages` branch of your repository
@@ -149,13 +149,13 @@ $ cd build_production && git add . && git commit -m "Deploy" && git push origin 
 
 As soon as your commit goes through, your site should be live at http://username.github.io/repository. Voila !!!
 
-#### Custom domains
+## Custom domains
 
 This all sounds good but what about custom domains. If you own a custom domain and point it to github pages
 
 - Visit your github repository settings and add your custom domain to github pages settings as shown below
 
-![Github Pages Settings](./github-pages-settings.png)
+![GitHub Pages settings for a custom domain](./github-pages-settings.png)
 
 - Visit your domain registrars website and add one of these as an `A` record to your domain's DNS settins
 

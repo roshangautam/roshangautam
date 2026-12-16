@@ -3,80 +3,98 @@ import { Link, graphql } from "gatsby"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import Icon from "../components/icon"
+import Body from "../components/reader/body"
+import useReader from "../components/reader/use-reader"
+import {
+  Cover,
+  Outline,
+  ReadingControls,
+} from "../components/reader/navigation"
+import "../styles/reader.css"
 
-const BlogPostTemplate = ({ data, location }) => {
-  const post = data.markdownRemark
-  const siteTitle = data.site.siteMetadata?.title || `Title`
-  const { previous, next } = data
-  const slug = post.fields?.slug || `/`
-  const filename = slug.replace(/\//g, ``) || `post`
-  const description = post.frontmatter.description
-  const words = post.wordCount?.words ?? 0
-  const status = (
-    <>
-      <b>{filename}.md</b> · {words} words · utf-8
-    </>
-  )
-
+function Article({ post, previous, next }) {
+  const { frontmatter, readingBlocks } = post
+  const reader = useReader(readingBlocks, frontmatter.shortcuts)
+  const follow = previous || next
   return (
-    <Layout location={location} title={siteTitle} status={status}>
-      <Seo
-        title={post.frontmatter.title}
-        description={post.frontmatter.description || post.excerpt}
-        image={post.frontmatter.coverImage}
-      />
+    <Layout page="is-reader" focus={reader.focus} shortcuts={reader.setting}>
+      <ReadingControls reader={reader} />
       <article
-        className="wrap article"
+        className="reader-story hk-wrap"
+        aria-labelledby="story-title"
+        data-model={frontmatter.keycaps}
         itemScope
-        itemType="http://schema.org/Article"
+        itemType="https://schema.org/Article"
       >
-        <div className="article__inner">
-          <Link to="/" className="back">
-            <span className="pr">❯</span> cd ..
-          </Link>
-          <p className="article__cmd">
-            <span className="pr">❯</span> cat {filename}.md
-          </p>
-          <h1 className="article__title" itemProp="headline">
-            {post.frontmatter.title}
-          </h1>
-          <p className="article__meta">
-            {post.frontmatter.date}
-            {post.timeToRead ? (
-              <>
-                {" "}
-                <span className="accent">·</span> read: {post.timeToRead} min
-              </>
-            ) : null}
-          </p>
-          {description ? <p className="lede">{description}</p> : null}
+        <Cover post={post} reader={reader} />
+        <div className="page-grid">
+          <Outline reader={reader} />
           <div
             className="prose"
-            dangerouslySetInnerHTML={{ __html: post.html }}
+            tabIndex="-1"
+            id="story-body"
+            ref={reader.body}
             itemProp="articleBody"
-          />
+          >
+            <Body
+              blocks={readingBlocks}
+              archiveYear={frontmatter.archived && frontmatter.iso.slice(0, 4)}
+            />
+            <div className="end-stamp" aria-hidden="true" />
+            <div className="post-links" id="more-writing" tabIndex="-1">
+              <a href="/#writing">
+                <Icon name="back" />
+                All writing
+              </a>
+              <a href="#story-title">
+                Back to top <Icon name="top" />
+              </a>
+            </div>
+          </div>
         </div>
       </article>
-
-      <nav className="wrap article__nextprev" aria-label="Older and newer posts">
-        {previous && (
-          <Link to={previous.fields.slug} rel="prev" className="np np--prev">
-            <span className="np__label">❮ prev</span>
-            <span className="np__title">{previous.frontmatter.title}</span>
+      {follow && (
+        <nav className="continue hk-wrap" aria-label="Continue reading">
+          <Link
+            className="read-next"
+            to={follow.fields.slug}
+            rel={previous ? "prev" : "next"}
+          >
+            <span>{previous ? "Older post" : "Newer post"}</span>
+            <strong>
+              {follow.frontmatter.displayTitle || follow.frontmatter.title}
+              <i>.</i>
+            </strong>
+            <Icon name="arrow" />
           </Link>
-        )}
-        {next && (
-          <Link to={next.fields.slug} rel="next" className="np np--next">
-            <span className="np__label">next ❯</span>
-            <span className="np__title">{next.frontmatter.title}</span>
-          </Link>
-        )}
-      </nav>
+          {next && previous && (
+            <Link className="read-newer" to={next.fields.slug} rel="next">
+              <Icon name="back" />
+              Newer post
+              <span>
+                {next.frontmatter.displayTitle || next.frontmatter.title}
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
     </Layout>
   )
 }
 
-export default BlogPostTemplate
+export default function Post({ data }) {
+  return <Article key={data.post.fields.slug} {...data} />
+}
+
+export const Head = ({ data: { post } }) => (
+  <Seo
+    path={post.fields.slug}
+    title={post.frontmatter.title}
+    description={post.frontmatter.description || post.excerpt}
+    date={post.frontmatter.iso}
+  />
+)
 
 export const pageQuery = graphql`
   query BlogPostBySlug(
@@ -84,44 +102,39 @@ export const pageQuery = graphql`
     $previousPostId: String
     $nextPostId: String
   ) {
-    site {
-      siteMetadata {
-        title
-      }
-    }
-    markdownRemark(id: { eq: $id }) {
-      id
-      excerpt(pruneLength: 160)
-      html
-      timeToRead
-      wordCount {
-        words
-      }
+    post: markdownRemark(id: { eq: $id }) {
       fields {
         slug
       }
+      excerpt(pruneLength: 165)
+      timeToRead
+      readingBlocks
       frontmatter {
         title
-        date(formatString: "YYYY-MM-DD")
+        displayTitle
+        keycaps
+        shortcuts
+        archived
         description
-        coverImage
+        date(formatString: "MMM D, YYYY")
+        iso: date(formatString: "YYYY-MM-DD")
       }
     }
     previous: markdownRemark(id: { eq: $previousPostId }) {
-      fields {
-        slug
-      }
-      frontmatter {
-        title
-      }
+      ...AdjacentArticle
     }
     next: markdownRemark(id: { eq: $nextPostId }) {
-      fields {
-        slug
-      }
-      frontmatter {
-        title
-      }
+      ...AdjacentArticle
+    }
+  }
+
+  fragment AdjacentArticle on MarkdownRemark {
+    fields {
+      slug
+    }
+    frontmatter {
+      title
+      displayTitle
     }
   }
 `
