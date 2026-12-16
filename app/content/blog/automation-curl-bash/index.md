@@ -1,5 +1,8 @@
 ---
 title: "Automation using curl and bash"
+displayTitle: "Automation with curl and Bash"
+keycaps: shell
+archived: true
 description: "Have you ever found yourself in a situation where you want to download a list of videos from an online course to watch them offline and there is no option to download all the files at once ?"
 coverImage: "/assets/images/posts/covers/automating-video-downloads.png"
 date: "2017-10-01"
@@ -9,10 +12,6 @@ author:
 ogImage:
   url: "/assets/images/posts/covers/automating-video-downloads.png"
 ---
-
-<p style="text-align: center;">
-  <image src="./automating-video-downloads.png"/>
-</p>
 
 Have you ever found yourself in a situation where you want to download a list of videos from an online course to watch them offline and there is no option to download all the files at once ? Something similar happened to me today while trying to download all the videos from Adam Wathan's Course Test-Driven Laravel – Build robust applications with TDD Thanks to Adam, he sent me a link to a page where all the videos are listed and has option to download each video either in HD or SD. But the problem was still there. Either I had to click on every link (a total of 142 videos) or use my ability to write code and get this done all at once. And of course I used my programming skills because programmers are lazy and like to create tools which helps them become more lazy. Here are the steps I followed:
 
@@ -34,7 +33,7 @@ document.querySelectorAll("http://a.link-brand").forEach(function (el) {
 
 - This gave me a list of HD links to all episodes listed in the course. I copied them and pasted them in a file called videos.txt. We will use this file in our next step.
 
-## Download Videos
+## Download videos
 
 The next step was to download all videos listed in the file we just created with a single command.
 

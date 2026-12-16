@@ -1,18 +1,10 @@
-// JetBrains Mono — the single typeface for the Terminal design system.
-// Weights: 400 (body) · 500 (titles) · 700 (headings) · 800 (display) · 400 italic (emphasis).
-import "@fontsource/jetbrains-mono/400.css"
-import "@fontsource/jetbrains-mono/500.css"
-import "@fontsource/jetbrains-mono/700.css"
-import "@fontsource/jetbrains-mono/800.css"
-import "@fontsource/jetbrains-mono/400-italic.css"
-
-// normalize CSS across browsers
+// Bundle the fonts with the site so reading and playing work offline.
+import "@fontsource-variable/archivo/wght.css"
+import "@fontsource-variable/dm-sans/wght.css"
+import "@fontsource/ibm-plex-mono/latin-400.css"
+import "@fontsource/ibm-plex-mono/latin-500.css"
 import "./src/normalize.css"
-
-// Syntax highlighting for fenced code blocks (dark theme, restyled in style.css)
-import "prismjs/themes/prism-tomorrow.css"
-
-// custom CSS styles
+import "./src/tokens.css"
 import "./src/style.css"
 
 import { ApplicationInsights } from "@microsoft/applicationinsights-web"

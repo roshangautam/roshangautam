@@ -1,12 +1,14 @@
 <!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
 <p align="center">
-  <a href="https://www.roshangautam.con">
+  <a href="https://roshangautam.com/">
     <img alt="Roshan Gautam" src="src/images/gatsby-icon.png" width="60" />
   </a>
 </p>
 <h1 align="center">
-  Reveries of a software engineer
+  Roshan Gautam · Hotkeys
 </h1>
+
+See [the design and writing guide](./design.md) for page layouts, keyboard controls, and how to publish a post.
 
 ## 🚀 Quick start
 

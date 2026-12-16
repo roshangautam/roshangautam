@@ -11,7 +11,10 @@
     "node": ">=22.15.0 <26"
   },
   "dependencies": {
-    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@microsoft/applicationinsights-web": "^3.4.5",
     "decode-uri-component": "file:compat/decode-uri-component",
     "file-type": "file:compat/file-type",
@@ -21,7 +24,6 @@
     "gatsby-plugin-image": "3.16.0",
     "gatsby-plugin-manifest": "5.16.0",
     "gatsby-plugin-offline": "6.16.0",
-    "gatsby-plugin-react-helmet": "6.16.0",
     "gatsby-plugin-sharp": "5.16.0",
     "gatsby-remark-copy-linked-files": "6.16.0",
     "gatsby-remark-images": "7.16.0",
@@ -32,10 +34,10 @@
     "gatsby-transformer-remark": "^6.16.0",
     "gatsby-transformer-sharp": "5.16.0",
     "glob": "file:compat/glob",
+    "parse5": "^7.3.0",
     "prismjs": "1.30.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-helmet": "^6.1.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "babel-eslint": ">=10.0.0",

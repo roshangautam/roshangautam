@@ -1,106 +1,54 @@
-# Design system — Reveries of a software engineer
+# Roshan Gautam · Hotkeys
 
-> **The Terminal.** A dark, monospace, command-line reading experience for a software
-> engineer's blog. One typeface (JetBrains Mono), one paper (near-black teal), one accent
-> (phosphor green) with an amber secondary. Every page reads like a shell session.
->
-> This file is the locked design system for the Gatsby app in `app/`. It was produced by a
-> `hallmark redesign` pass. Subsequent design work defers to it — pages share the system;
-> they do not diverge. Tokens live in [`src/tokens.css`](./src/tokens.css) and are consumed
-> by name in [`src/style.css`](./src/style.css).
+The four keys on the home page introduce Roshan as an engineering leader, a builder, a writer, and someone who likes to play. The same keycaps become section links in posts. About tells the story through three illustrated postcards.
 
-```
-/* Hallmark · genre: technical · macrostructure: Workbench + Long Document
- * theme: Terminal (dark paper · mono · phosphor) · nav: N8 terminal · footer: status bar
- * design-system: design.md · designed-as-app
- */
-```
+## Shared design
 
-## Picks
+- Keep the four-square RG/04 mark, header, and footer in [Layout](./src/components/layout.js). Projects and Writing link to the shareable home page fragments `/#projects` and `/#writing`.
+- [Tokens](./src/tokens.css) define the off-white background, near-black type, blue links and focus indicators, and orange punctuation. Use thin rules to separate groups.
+- Archivo carries the large headings. DM Sans carries the body. IBM Plex Mono labels keys, code, and small details. The About page uses Instrument Serif, warm paper, and rust accents. Fonts ship locally.
+- [Shared styles](./src/style.css) cover navigation, layout, reduced motion, and focus. Page-specific rules live in [styles](./src/styles/).
+- Keep a visible way to perform each keyboard action with a pointer or touch. The article, archive, project links, and profile must remain readable without JavaScript.
 
-| Axis | Value |
+## Controls
+
+The footer on the home page and posts lets readers turn off letter and number shortcuts. This preference stays in the browser when local storage is available. Escape, arrow keys and clickable controls remain available.
+
+| Page | Interaction |
 | --- | --- |
-| Genre | technical |
-| Theme | Terminal — dark paper · mono display · phosphor-green accent |
-| Macrostructure (home) | Workbench — index-as-shell (`whoami` hero + `ls -lt` listing) |
-| Macrostructure (article) | Long Document — reading view with `cat <file>.md` framing |
-| Nav archetype | N8 — terminal prompt (`roshangautam@blog:~/posts$`) |
-| Footer archetype | Status bar — sticky, file-context segments |
-| Typeface | JetBrains Mono only (400 / 500 / 700 / 800 + 400 italic) |
-| Motion | reduced to: caret blink · row rise-in · row hover-shift. ≤ 3 primitives. |
+| Home | Press 1 to Lead, 2 to Build, 3 to Write, or 4 to Play. Escape returns home. |
+| Play | Play C, E, G, and A with 1–4. The last eight notes can loop. Sound starts on the first note. No recordings leave the page. |
+| Writing | The three keys jump to headings. J moves forward, K goes back, and F toggles focus mode. Escape closes the viewer, contents, or focus mode. |
+| About | Pick a place, swipe horizontally, or use the left and right arrows. Read the postcard to turn it over. Escape brings back the illustration. |
 
-Diversification is **inverted** for this project: every page must wear the same system. Do
-not rotate macrostructure/theme between pages — consistency is the goal.
+## Write a post
 
-## Colour — dark, low-chroma teal paper + phosphor accent
+Create `content/blog/<slug>/index.md`. The directory name sets the URL. Keep published directories stable so existing links and RSS entries keep working.
 
-All values OKLCH. Tokens in `src/tokens.css`.
+```yaml
+---
+title: "Building a tool I use every day"
+date: "2026-12-15"
+description: "How I replaced a recurring manual step with a small script."
+displayTitle: "A tool I use every day"
+keycaps: shell
+shortcuts: [1, 3, 4]
+---
+```
 
-| Token | Value | Role |
-| --- | --- | --- |
-| `--color-paper` | `oklch(17% 0.012 200)` | page background |
-| `--color-paper-2` | `oklch(21% 0.014 200)` | hover / blockquote fill |
-| `--color-paper-3` | `oklch(25% 0.016 200)` | raised surfaces |
-| `--color-ink` | `oklch(90% 0.02 160)` | primary text |
-| `--color-ink-2` | `oklch(72% 0.025 165)` | secondary text |
-| `--color-ink-3` | `oklch(58% 0.025 170)` | dim / metadata |
-| `--color-accent` | `oklch(86% 0.19 150)` | phosphor green — prompts, links, markers |
-| `--color-accent-dim` | `oklch(70% 0.14 152)` | dim green — prefixes |
-| `--color-amber` | `oklch(83% 0.13 75)` | amber — emphasis, blockquote rule |
-| `--color-rule` | `oklch(90% 0.02 160 / 0.12)` | hairline dividers |
-| `--color-code-bg` | `oklch(13% 0.012 200)` | code-block panel |
-| `--color-code-inline-bg` | `oklch(86% 0.19 150 / 0.10)` | inline code fill |
+- Use a title and publication date. A short description is useful for link previews. The optional `displayTitle` shortens the large heading and lists while keeping the original title in metadata and RSS. The page supplies the final colored period.
+- Use `##` for sections and `###` for subsections. The [build step](./src/lib/reading-blocks.js) assigns stable, unique fragments to level-two headings. Changing a heading changes its fragment.
+- Choose `ai`, `azure`, `git`, `jigsaw`, `php`, `shell`, or `sql` for `keycaps`. The default is `shell`.
+- Optional `shortcuts` are three distinct one-based positions in the outline. The default uses the first, middle, and last entries. Short posts gain links to the introduction or adjacent writing as needed.
+- Use fenced code blocks with a language for highlighting and copying. Put a local Markdown image on its own line for a zoomable screenshot. Write useful alt text, which doubles as the caption.
+- Use `archived: true` on a historical tutorial to display its original year and a notice about changing tools.
 
-A faint phosphor dot-grid (`radial-gradient`, 22px) sits under the whole page at 5% accent.
+## Update content and artwork
 
-## Type — one mono, sized by role
+The profile and project links come from [the shared profile](../api/about/data.json). [Project ordering and labels](./src/lib/projects.js) control how they appear. The short letters and journey controls live in [Postcards](./src/components/postcards.js).
 
-`--font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;`
+Keep each [keyboard illustration](./static/hotkeys/) and its pressed frames at the same size and camera angle. For each model, the base WebP has no suffix and the frames use `-1`, `-2`, and so on. The percentage polygons in [hotspots.json](./src/components/hotspots.json) map keys to buttons and links. Change those together. The [postcard images](./static/postcards/) have 1280 and 2560 pixel versions.
 
-All headings roman, `font-weight: 700`+, `font-style: normal` (no italic headers).
-Display name/title 800. Body 400. Row titles / lede 500. Italic survives only as body
-emphasis, recoloured amber.
+## Verify
 
-Scale: `--text-xs .76 · --text-sm .86 · --text-base .98 · --text-lg 1.18 · --text-xl 1.5 ·
---text-2xl clamp(1.5,4.2vw,2.1) · --text-display clamp(1.9,6vw,3)rem`. Reading measure
-`--measure: 44rem`; shell wrap `--wrap: 64rem` (home) / `56rem` (article).
-
-## Components
-
-- **N8 terminal nav** (`.tnav`) — sticky, blurred. Left: `roshangautam@blog:~$` prompt
-  (`~/posts$` on article). Right: `./posts ./about ./rss ./github` links; `./` prefix dim,
-  hover → green.
-- **Status-bar footer** (`.statusbar`) — sticky bottom, blurred. Segments: file context
-  (`~/posts · 8 files · utf-8` / `<slug>.md · N words · utf-8`) · social nav · copyright.
-- **Hero** (`.hero`) — `❯ whoami` → name + blinking caret → `❯ cat about.txt` → blurb →
-  `#tag` chips.
-- **Listing** (`.listing`) — `❯ ls -lt ~/posts` then a 3-col grid (`date · title · .md`).
-  Rows hover-shift right with a `❯` reveal; collapse to one column < 640px.
-- **Article** (`.article`) — `❮ cd ~/posts` back-link · `❯ cat <slug>.md` cmd · title ·
-  meta line (`date:` / `read:` / `tags:` in dim green) · optional lede (amber-ruled) ·
-  `.prose` body · prev/next row.
-- **Prose** — `h2` prefixed `## ` (dim green); `ul` markers are green `-`; blockquotes
-  amber-left-rule on `--color-paper-2`; inline code green on tinted fill; fenced code =
-  dark panel, green left rule, `prism-tomorrow` tokens.
-
-## Motion
-
-`--ease-out: cubic-bezier(.16,1,.3,1)` · `--ease-in` · `--ease-in-out`; `--dur: 380ms`.
-Only three primitives: caret `blink`, row `rise` on enter, row hover background+shift.
-Animate `transform`/`opacity`/`background` only. All gated behind
-`prefers-reduced-motion: no-preference`.
-
-## Page recipes
-
-- **Home** (`src/pages/index.js`) — N8 nav · hero (`whoami`) · `ls -lt` listing · status bar.
-- **Article** (`src/templates/blog-post.js`) — N8 nav · back-link · `cat` header · lede
-  (from `description`) · prose · prev/next · status bar.
-- **404** (`src/pages/404.js`) — N8 nav · `cd` to a missing path → `no such file or
-  directory` → link back to `~/`.
-
-## Exports
-
-This is a plain-CSS Gatsby project (no Tailwind / no design-token pipeline), so the single
-portable export is **`src/tokens.css`** — every `--color-*`, `--font-*`, `--text-*`,
-`--space-*`, `--ease-*`, `--dur`, `--measure`, `--wrap` token used in the build. `style.css`
-imports it and references tokens by name; raw OKLCH values never appear outside `tokens.css`.
+From `app/`, run `npm ci`, `npm test`, `npm run build`, and `npm run serve`. Check a narrow viewport, tab through the interactive keys, follow a direct section URL, and try focus mode partway through a post. Run `swa build` from the repository root to include the Azure Functions build.

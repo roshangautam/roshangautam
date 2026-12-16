@@ -1,5 +1,9 @@
 ---
 title: "How to create a personal blog using Azure Static Web App & Gatsby"
+displayTitle: "A personal blog with Azure and Gatsby"
+keycaps: azure
+shortcuts: [3, 5, 6]
+archived: true
 description: "In this article we will explore a set of tools and services which will let you build a personal blog and help setup an automated publishing pipeline."
 coverImage: "/assets/images/posts/covers/personal-websites-101.svg"
 date: "2022-12-21"
@@ -10,13 +14,9 @@ ogImage:
   url: "/assets/images/posts/covers/personal-websites-101.svg"
 ---
 
-<p style="text-align: center;">
-  <image src="./personal-websites-101.svg"/>
-</p>
-
 In the last [article](https://roshangautam.com/how-to-create-personal-blog-gatsby-github-pages-github-actions/) we looked at how we can run a personal blog from github pages for free. In this article we will learn you how to deploy the same blog as an [Azure Static Web App](https://azure.microsoft.com/en-us/services/app-service/static/) aka SWA. Everything is still the same except this time we will configure a workflow which will publish the blog in Azure instead of Github. SWA is one of Azures free offerings.
 
-## Getting Started
+## Getting started
 
 ### Azure
 
@@ -26,14 +26,14 @@ Let's start with setting up a personal account in Azure. Navigate to [Azure Port
 
 We will use Gatsby as our blog framework. Please visit my last [article](https://roshangautam.com/how-to-create-personal-blog-gatsby-github-pages-github-actions/) to setup the project and get your blog ready.
 
-### Install required tools
+## Tools to install
 
 Install the following in addition to the tools used in the last article. Skip this step if you already have'em
 
 - [VS Code SWA Extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurestaticwebapps) -
 
 
-### Project Setup
+## Project setup
 
 Let's create a new Gatsby site using the [blog starter template](https://www.gatsbyjs.com/starters/gatsbyjs/gatsby-starter-blog/). You can use any other starter templates listed at [Gatsby's website](https://www.gatsbyjs.com/starters). Fire up a terminal of your choice and execute the following command. This is where the blog will be created in your machine, so pick a desired location.
 
@@ -61,18 +61,18 @@ Push your changes to github
 git push --set-upstream origin master
 ```
 
-#### Configure auto publishing
+## Automating releases
 
 The idea is to setup a workflow such that every new commit to the master branch would automatically publish it to github pages. To achieve this we will complete the following one time setup steps
 
-##### Create an access token
+### Create an access token
 
 First, let's create an access token. We will use this token in the workflow as a secret variable called `ACCESS_TOKEN` in a few minutes
 
 - Use the instructions listed [here](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token) to create an access token with `repo` permissions
 - Use the instructions listed [here](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets) to create a secret called `ACCESS_TOKEN` to use in the workflow
 
-##### Create a github action
+### Create a GitHub Action
 
 You can create a github action in two different ways.
 
@@ -88,7 +88,7 @@ mkdir .github && mkdir .github\workflows
 touch .github\workflows\azure.yml
 ```
 
-##### Configure the workflow
+## The workflow file
 
 Open `azure.yml` in an editor and paste the following content
 
@@ -167,7 +167,7 @@ As soon as the workflow completes successfully, your site should be running in A
 
 Awesome Job !!!
 
-#### Publishing Workflow
+## Publishing a post
 
 Now whenever you want to add a new article to your blog or update your sites content, you would add/update markdown files to your new created github repository. You can do so in different ways.
 

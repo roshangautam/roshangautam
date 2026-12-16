@@ -1,14 +1,17 @@
 ---
 title: "Building Life Manager: A Full-Stack Application in Under an Hour with AI-Powered Development"
+displayTitle: "Building Life Manager in under an hour with AI"
+keycaps: ai
+shortcuts: [2, 3, 4]
 date: 2025-05-15
 description: "How I built a full-stack task management application in under an hour using AI tools like Claude Sonnet 3.7, DeepSeek v3, and Windsurf SWE1."
 ---
 
-## The Genesis of an Idea
+## The idea
 
-It all started with a simple thought: "I need to try this thing called windsurf before it tries my patience :D." This single sentence sparked the creation of [Life Manager](https://github.com/roshangautam/life-manager), a full-stack application built with FastAPI, React/Vite, and Docker - all developed in under an hour of active work over multiple days using cutting-edge AI tools.
+It all started with a simple thought: "I need to try this thing called windsurf before it tries my patience :D." This single sentence sparked the creation of **Life Manager**, a full-stack application built with FastAPI, React/Vite, and Docker - all developed in under an hour of active work over multiple days using cutting-edge AI tools.
 
-## From Idea to PRD in Minutes
+## From idea to PRD
 
 The first step was turning that initial thought into a structured Product Requirements Document (PRD). Using Claude Sonnet 3.7, I described my vision:
 
@@ -35,7 +38,7 @@ Within minutes, Claude expanded this into a comprehensive PRD with:
   - Integration with calendar apps
   - Analytics and insights
 
-## Rapid Development with AI
+## Building with AI
 
 ### Backend Development with Claude Sonnet 3.7
 
@@ -66,7 +69,7 @@ The final piece was deployment. Using Windsurf SWE1, I:
 3. Created a production-ready docker-compose file
 4. Automated the deployment process
 
-## The Power of AI-Assisted Development
+## What I learned
 
 What's remarkable is that all of this was accomplished in under an hour of active work, spread over multiple days. The AI tools handled the boilerplate and implementation details, allowing me to focus on the high-level architecture and user experience.
 
@@ -77,7 +80,7 @@ What's remarkable is that all of this was accomplished in under an hour of activ
 3. **Learning Opportunity**: The generated code served as an excellent learning resource.
 4. **Productivity Multiplier**: AI acted as a force multiplier, not a replacement.
 
-## Future Enhancements
+## What’s next
 
 The current version is just the beginning. The roadmap includes:
 
@@ -87,7 +90,7 @@ The current version is just the beginning. The roadmap includes:
 4. Adding analytics and insights
 5. Enabling data export/import
 
-## Conclusion
+## Final thoughts
 
 The development of Life Manager showcases how AI tools like Claude Sonnet 3.7, DeepSeek v3, and Windsurf SWE1 can dramatically accelerate software development. By leveraging these tools effectively, I was able to go from a single sentence to a fully functional, production-ready application in under an hour of active work.
 
