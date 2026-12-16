@@ -15,7 +15,7 @@
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/instrument-serif": "^5.3.1",
-    "@microsoft/applicationinsights-web": "^3.4.5",
+    "@microsoft/applicationinsights-web": "^3.4.7",
     "decode-uri-component": "file:compat/decode-uri-component",
     "file-type": "file:compat/file-type",
     "gatsby": "^5.16.1",
