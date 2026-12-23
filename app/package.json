@@ -45,7 +45,7 @@
     "node-fetch": ">=2.6.7",
     "postcss": "8.5.35",
     "prettier": "3.10.2",
-    "sanitize-html": "2.18.2",
+    "sanitize-html": "2.19.0",
     "trim": ">=0.0.3",
     "trim-newlines": ">=3.0.1",
     "typescript": "7.0.2",
